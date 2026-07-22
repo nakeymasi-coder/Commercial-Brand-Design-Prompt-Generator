@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commercial Brand Design Prompt Generator</title>
+  <style>
+    :root{
+      --bg:#f4f5f7;
+      --panel:#ffffff;
+      --ink:#17191d;
+      --muted:#6d737c;
+      --line:#dfe3e8;
+      --accent:#1f5eff;
+      --accent-dark:#1647c7;
+      --soft:#eef3ff;
+      --danger:#b42318;
+      --radius:18px;
+      --shadow:0 16px 40px rgba(18,24,40,.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,#eef1f5 0,#f7f8fa 280px,#f4f5f7 100%);
+    }
+    .app{max-width:1180px;margin:0 auto;padding:28px 18px 50px}
+    .hero{
+      background:linear-gradient(135deg,#111318,#262a31);
+      color:#fff;
+      border-radius:24px;
+      padding:32px;
+      box-shadow:var(--shadow);
+      margin-bottom:22px;
+    }
+    .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bcc5d2;font-weight:800}
+    h1{margin:8px 0 8px;font-size:clamp(30px,5vw,52px);line-height:1.02;letter-spacing:-.04em}
+    .hero p{margin:0;color:#d5dae1;max-width:760px;line-height:1.6}
+    .tabs{
+      display:flex;gap:10px;overflow:auto;padding:4px 0 14px;scrollbar-width:thin;
+    }
+    .tab-btn{
+      border:1px solid var(--line);background:#fff;color:#333;padding:11px 16px;border-radius:999px;
+      font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s;
+    }
+    .tab-btn.active,.tab-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.8fr);gap:22px;align-items:start}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .form-panel{padding:22px}
+    .tab-section{display:none}
+    .tab-section.active{display:block}
+    .section-head{margin-bottom:18px}
+    .section-head h2{margin:0 0 5px;font-size:24px}
+    .section-head p{margin:0;color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .full{grid-column:1/-1}
+    label{display:block;font-size:13px;font-weight:800;margin:0 0 7px}
+    input,select,textarea{
+      width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+      padding:12px 13px;font:inherit;outline:none;transition:.18s;
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(31,94,255,.1)}
+    textarea{min-height:92px;resize:vertical}
+    .hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+    .check-row{display:flex;gap:14px;flex-wrap:wrap;padding-top:2px}
+    .check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+    .check input{width:auto;accent-color:var(--accent)}
+    .preview{
+      margin-top:10px;border:1px dashed var(--line);border-radius:14px;min-height:88px;display:none;align-items:center;gap:12px;padding:12px;background:#fafbfc
+    }
+    .preview img{width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
+    .output-panel{position:sticky;top:18px;overflow:hidden}
+    .output-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .output-head h2{margin:0;font-size:18px}
+    .status{font-size:12px;color:var(--muted)}
+    #promptOutput{
+      width:100%;min-height:520px;border:0;border-radius:0;padding:20px;background:#fbfcfd;line-height:1.55;
+      font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:13px;resize:vertical;box-shadow:none;
+    }
+    .actions{padding:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr);gap:10px;background:#fff}
+    button.action{
+      border:0;border-radius:12px;padding:12px 14px;font-weight:850;cursor:pointer;transition:.18s;font-size:14px
+    }
+    .primary{background:var(--accent);color:#fff;grid-column:1/-1}
+    .primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+    .secondary{background:#eef1f4;color:#23262b}
+    .secondary:hover{background:#e1e5ea}
+    .danger{background:#fff1f0;color:var(--danger)}
+    .footer-note{font-size:12px;color:var(--muted);padding:0 20px 18px;line-height:1.5}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.output-panel{position:static}.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:25px}.actions{grid-template-columns:1fr}.primary{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">Professional commercial design tool</div>
+      <h1>Commercial Brand Design Prompt Generator</h1>
+      <p>Create clean, original prompts for logos, business cards, flyers, and a simple matching brand kit. Built for all industries without generic AI-looking clutter.</p>
+    </header>
+
+    <nav class="tabs" aria-label="Generator sections">
+      <button class="tab-btn active" data-tab="brand">1. Brand Setup</button>
+      <button class="tab-btn" data-tab="logo">2. Logo</button>
+      <button class="tab-btn" data-tab="card">3. Business Card</button>
+      <button class="tab-btn" data-tab="flyer">4. Flyer</button>
+    </nav>
+
+    <div class="layout">
+      <section class="panel form-panel">
+        <div class="tab-section active" id="brand">
+          <div class="section-head"><h2>Brand Setup</h2><p>Enter the information that should stay consistent across every design.</p></div>
+          <div class="grid">
+            <div><label for="businessName">Business name</label><input id="businessName" placeholder="Example: North Star Mobile Labs"></div>
+            <div><label for="tagline">Tagline</label><input id="tagline" placeholder="Optional"></div>
+            <div><label for="industry">Industry category</label><select id="industry"><option value="">Choose one</option><option>Beauty & Personal Care</option><option>Healthcare & Wellness</option><option>Food & Beverage</option><option>Retail & E-commerce</option><option>Construction & Trades</option><option>Real Estate</option><option>Finance & Legal</option><option>Education & Childcare</option><option>Transportation & Automotive</option><option>Technology</option><option>Media & Entertainment</option><option>Fashion & Apparel</option><option>Fitness & Sports</option><option>Hospitality & Travel</option><option>Home Services</option><option>Nonprofit & Community</option><option>Professional Services</option><option>Personal Brand / Creator</option><option>Other</option></select></div>
+            <div><label for="customIndustry">Custom industry</label><input id="customIndustry" placeholder="Be specific if needed"></div>
+            <div class="full"><label for="businessDescription">Short business description</label><textarea id="businessDescription" placeholder="Describe what the business does in 1–3 sentences."></textarea></div>
+            <div><label for="personality">Brand personality</label><select id="personality"><option>Professional</option><option>Modern</option><option>Luxury</option><option>Bold</option><option>Minimal</option><option>Friendly</option><option>Creative</option><option>Trustworthy</option></select></div>
+            <div><label for="personalityCustom">Custom personality notes</label><input id="personalityCustom" placeholder="Optional extra direction"></div>
+            <div><label for="primaryColor">Primary color</label><input id="primaryColor" placeholder="Name or HEX code"></div>
+            <div><label for="secondaryColor">Secondary color</label><input id="secondaryColor" placeholder="Name or HEX code"></div>
+            <div><label for="accentColor">Accent color</label><input id="accentColor" placeholder="Optional"></div>
+            <div><label for="backgroundColor">Background color</label><input id="backgroundColor" placeholder="White, black, transparent, etc."></div>
+          </div>
+        </div>
+
+        <div class="tab-section" id="logo">
+          <div class="section-head"><h2>Logo Builder</h2><p>Keep it simple now. More advanced controls can be added later.</p></div>
+          <div class="grid">
+            <div><label for="logoType">Logo type</label><select id="logoType"><option>Combination mark</option><option>Wordmark</option><option>Monogram</option><option>Emblem / Badge</option><option>Icon-based</option><option>Mascot</option></select></div>
+            <div><label for="logoStyle">Logo style</label><select id="logoStyle"><option>Clean modern</option><option>Professional corporate</option><option>Luxury editorial</option><option>Bold minimal</option><option>Vintage</option><option>Custom</option></select></div>
+            <div class="full"><label for="customLogoStyle">Custom logo style</label><input id="customLogoStyle" placeholder="Example: geometric icon with refined editorial lettering"></div>
+            <div><label for="symbol">Symbol or icon</label><select id="symbol"><option>No symbol</option><option>Abstract symbol</option><option>Initials</option><option>Geometric shape</option><option>Industry-related symbol</option><option>Custom symbol</option></select></div>
+            <div><label for="customSymbol">Custom symbol description</label><input id="customSymbol" placeholder="Describe the exact symbol"></div>
+            <div><label for="symbolPlacement">Symbol placement</label><select id="symbolPlacement"><option>Left of business name</option><option>Above business name</option><option>Integrated into lettering</option><option>Inside badge or emblem</option><option>Separate icon and wordmark</option><option>Custom placement</option></select></div>
+            <div><label for="logoLayout">Logo layout</label><select id="logoLayout"><option>Horizontal</option><option>Stacked</option><option>Circular</option><option>Compact square</option><option>Custom layout</option></select></div>
+            <div><label for="typography">Typography</label><select id="typography"><option>Modern sans serif</option><option>Professional serif</option><option>Luxury high-contrast serif</option><option>Bold condensed</option><option>Elegant script + clean sans</option><option>Custom typography</option></select></div>
+            <div><label for="logoFinish">Finish</label><select id="logoFinish"><option>Flat vector</option><option>Metallic</option><option>Embossed</option><option>Glossy 3D</option><option>Gradient</option><option>Custom finish</option></select></div>
+            <div class="full"><label for="logoCustom">Extra logo instructions</label><textarea id="logoCustom" placeholder="Optional placement, tagline, or finish instructions"></textarea></div>
+            <div class="full check-row">
+              <label class="check"><input type="checkbox" id="transparent" checked> Transparent background version</label>
+              <label class="check"><input type="checkbox" id="blackWhite" checked> Black-and-white version</label>
+              <label class="check"><input type="checkbox" id="iconOnly"> Icon-only version</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-section" id="card">
+          <div class="section-head"><h2>Business Card Builder</h2><p>Upload an existing logo or instruct the design tool to use the logo concept from this generator.</p></div>
+          <div class="grid">
+            <div class="full"><label for="logoUpload">Upload logo reference</label><input id="logoUpload" type="file" accept="image/*"><div class="preview" id="logoPreview"><img id="logoPreviewImg" alt="Logo preview"><span id="logoFileName"></span></div></div>
+            <div><label for="fullName">Name</label><input id="fullName" placeholder="Full name"></div>
+            <div><label for="jobTitle">Job title</label><input id="jobTitle" placeholder="Owner, CEO, Consultant..."></div>
+            <div><label for="phone">Phone</label><input id="phone" placeholder="Optional"></div>
+            <div><label for="email">Email</label><input id="email" placeholder="Optional"></div>
+            <div><label for="website">Website</label><input id="website" placeholder="Optional"></div>
+            <div><label for="social">Social handle</label><input id="social" placeholder="Optional"></div>
+            <div><label for="cardOrientation">Orientation</label><select id="cardOrientation"><option>Horizontal</option><option>Vertical</option></select></div>
+            <div><label for="cardSides">Card sides</label><select id="cardSides"><option>Front and back</option><option>Front only</option></select></div>
+            <div class="full"><label for="cardNotes">Extra card instructions</label><textarea id="cardNotes" placeholder="QR code destination, address, preferred layout, or other details"></textarea></div>
+          </div>
+        </div>
+
+        <div class="tab-section" id="flyer">
+          <div class="section-head"><h2>Business Flyer Builder</h2><p>Create a print or social-media flyer using the same brand identity.</p></div>
+          <div class="grid">
+            <div><label for="flyerType">Flyer type</label><select id="flyerType"><option>Promotional flyer</option><option>Service flyer</option><option>Product flyer</option><option>Event flyer</option><option>Sale flyer</option><option>Grand opening flyer</option><option>Custom flyer</option></select></div>
+            <div><label for="flyerFormat">Format</label><select id="flyerFormat"><option>Print flyer</option><option>Social media flyer</option><option>Both print and social versions</option></select></div>
+            <div class="full"><label for="headline">Headline</label><input id="headline" placeholder="Main message or offer"></div>
+            <div class="full"><label for="flyerDetails">Flyer details</label><textarea id="flyerDetails" placeholder="Services, product details, date, time, location, pricing, offer terms, or event information"></textarea></div>
+            <div><label for="cta">Call to action</label><input id="cta" placeholder="Book now, shop today, call us..."></div>
+            <div><label for="flyerSize">Size / orientation</label><select id="flyerSize"><option>8.5 x 11 portrait</option><option>8.5 x 11 landscape</option><option>Square social post</option><option>4:5 social post</option><option>9:16 story</option><option>Custom size</option></select></div>
+            <div class="full"><label for="flyerNotes">Extra flyer instructions</label><textarea id="flyerNotes" placeholder="Image direction, logo placement, hierarchy, or other notes"></textarea></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel output-panel">
+        <div class="output-head"><h2>Generated Prompt</h2><span class="status" id="status">Ready</span></div>
+        <textarea id="promptOutput" placeholder="Your professional prompt will appear here."></textarea>
+        <div class="actions">
+          <button class="action primary" id="generateBtn">Generate Current Prompt</button>
+          <button class="action secondary" id="copyBtn">Copy Prompt</button>
+          <button class="action secondary" id="randomBtn">Quick Randomize</button>
+          <button class="action secondary" id="downloadBtn">Download Prompt</button>
+          <button class="action danger" id="clearBtn">Clear All</button>
+        </div>
+        <div class="footer-note">Prompts include built-in rules for original commercial design, accurate spelling, clean typography, and no ChatGPT/OpenAI branding or fake AI-interface styling.</div>
+      </aside>
+    </div>
+  </main>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const val = id => ($(id)?.value || '').trim();
+  const checked = id => $(id)?.checked;
+  let activeTab = 'brand';
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.toggle('active', s.id === activeTab));
+      $('status').textContent = activeTab === 'brand' ? 'Brand setup' : activeTab.replace(/^./, c => c.toUpperCase()) + ' mode';
+    });
+  });
+
+  $('logoUpload').addEventListener('change', e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    $('logoPreviewImg').src = URL.createObjectURL(file);
+    $('logoFileName').textContent = file.name;
+    $('logoPreview').style.display = 'flex';
+  });
+
+  function brandContext(){
+    const colors = [val('primaryColor'), val('secondaryColor'), val('accentColor'), val('backgroundColor')].filter(Boolean);
+    return `BRAND INFORMATION:\n- Business name: ${val('businessName') || '[Enter business name]'}\n- Tagline: ${val('tagline') || 'None'}\n- Industry: ${val('customIndustry') || val('industry') || '[Enter industry]'}\n- Business description: ${val('businessDescription') || '[Enter a short description]'}\n- Brand personality: ${[val('personality'), val('personalityCustom')].filter(Boolean).join(', ') || 'Professional'}\n- Exact colors: ${colors.length ? colors.join(', ') : '[Enter custom colors]'}\n\n`;
+  }
+
+  const rules = `COMMERCIAL DESIGN RULES:\n- Create an original, professional design suitable for a legitimate business and commercial use.\n- Keep all text correctly spelled, readable, balanced, and intentionally spaced.\n- Use only the colors provided. Do not introduce random colors.\n- Do not copy existing logos, trademarks, mascots, or copyrighted brand identities.\n- Do not use ChatGPT, OpenAI, chatbot, or AI-company branding.\n- Avoid fake dashboards, glowing tech panels, HUD overlays, graphs, analytics, scan lines, floating icons, and generic AI-generated clutter.\n- Do not add crowns, tiaras, mockup scenes, watermarks, or unrelated symbols unless specifically requested.\n- Make the result look like polished work from a professional commercial designer.\n`;
+
+  function generateLogo(){
+    const versions = [checked('transparent') && 'transparent-background version', checked('blackWhite') && 'black-and-white version', checked('iconOnly') && 'icon-only version'].filter(Boolean);
+    return `Create a professional commercial logo system.\n\n${brandContext()}LOGO DIRECTION:\n- Logo type: ${val('logoType')}\n- Style: ${val('customLogoStyle') || val('logoStyle')}\n- Symbol: ${val('customSymbol') || val('symbol')}\n- Symbol placement: ${val('symbolPlacement')}\n- Layout: ${val('logoLayout')}\n- Typography: ${val('typography')}\n- Finish: ${val('logoFinish')}\n- Extra instructions: ${val('logoCustom') || 'None'}\n- Deliverables: primary logo${versions.length ? ', ' + versions.join(', ') : ''}.\n\nThe primary logo must remain clear, scalable, recognizable at small sizes, and suitable for print, web, signage, packaging, and social media. If a decorative finish is selected, preserve a clean flat-vector core version for practical commercial use.\n\n${rules}`;
+  }
+
+  function generateCard(){
+    const logoRef = $('logoUpload').files?.[0]?.name ? `Use the uploaded logo reference file named "${$('logoUpload').files[0].name}" and preserve its identity.` : 'Use the logo concept and brand identity described above.';
+    return `Create a professional commercial business card design.\n\n${brandContext()}BUSINESS CARD CONTENT:\n- Name: ${val('fullName') || '[Enter name]'}\n- Job title: ${val('jobTitle') || '[Enter title]'}\n- Phone: ${val('phone') || 'Omit'}\n- Email: ${val('email') || 'Omit'}\n- Website: ${val('website') || 'Omit'}\n- Social handle: ${val('social') || 'Omit'}\n- Orientation: ${val('cardOrientation')}\n- Sides: ${val('cardSides')}\n- Extra instructions: ${val('cardNotes') || 'None'}\n\n${logoRef}\n\nUse a clean hierarchy, strong contrast, readable contact details, professional spacing, and a print-ready layout. Include standard bleed and safe-area awareness. Do not invent contact information or add placeholder gibberish.\n\n${rules}`;
+  }
+
+  function generateFlyer(){
+    return `Create a professional commercial business flyer.\n\n${brandContext()}FLYER DIRECTION:\n- Flyer type: ${val('flyerType')}\n- Format: ${val('flyerFormat')}\n- Headline: ${val('headline') || '[Enter headline]'}\n- Details: ${val('flyerDetails') || '[Enter flyer details]'}\n- Call to action: ${val('cta') || '[Enter call to action]'}\n- Size / orientation: ${val('flyerSize')}\n- Website: ${val('website') || 'Omit unless entered'}\n- Phone: ${val('phone') || 'Omit unless entered'}\n- Extra instructions: ${val('flyerNotes') || 'None'}\n\nUse the same logo, colors, typography, and visual identity across the flyer. Make the headline immediately clear, keep the call to action easy to find, and organize information with strong visual hierarchy. Do not invent dates, prices, contact details, or offers.\n\n${rules}`;
+  }
+
+  function generateBrand(){
+    return `Create a concise professional brand direction for this business.\n\n${brandContext()}Provide:\n1. A recommended logo concept.\n2. Typography direction.\n3. Guidance for using the exact colors supplied.\n4. A matching business-card direction.\n5. A matching business-flyer direction.\n\nKeep the recommendations practical, clean, scalable, and suitable for the selected industry without relying on cliché symbols.\n\n${rules}`;
+  }
+
+  function generate(){
+    const prompt = activeTab === 'logo' ? generateLogo() : activeTab === 'card' ? generateCard() : activeTab === 'flyer' ? generateFlyer() : generateBrand();
+    $('promptOutput').value = prompt;
+    $('status').textContent = 'Prompt generated';
+  }
+
+  $('generateBtn').addEventListener('click', generate);
+
+  $('copyBtn').addEventListener('click', async () => {
+    if (!$('promptOutput').value) generate();
+    try{await navigator.clipboard.writeText($('promptOutput').value);$('status').textContent='Copied';}
+    catch{ $('promptOutput').select(); document.execCommand('copy'); $('status').textContent='Copied'; }
+  });
+
+  $('downloadBtn').addEventListener('click', () => {
+    if (!$('promptOutput').value) generate();
+    const blob = new Blob([$('promptOutput').value], {type:'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${activeTab}-design-prompt.txt`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    $('status').textContent = 'Downloaded';
+  });
+
+  $('randomBtn').addEventListener('click', () => {
+    const pick = id => { const s=$(id); if(s && s.options?.length) s.selectedIndex=Math.floor(Math.random()*s.options.length); };
+    ['personality','logoType','logoStyle','symbol','symbolPlacement','logoLayout','typography','logoFinish','cardOrientation','cardSides','flyerType','flyerFormat','flyerSize'].forEach(pick);
+    $('status').textContent='Options randomized';
+    generate();
+  });
+
+  $('clearBtn').addEventListener('click', () => {
+    document.querySelectorAll('input:not([type=checkbox]):not([type=file]), textarea').forEach(el => el.value='');
+    document.querySelectorAll('select').forEach(el => el.selectedIndex=0);
+    document.querySelectorAll('input[type=checkbox]').forEach(el => el.checked=false);
+    $('logoUpload').value='';
+    $('logoPreview').style.display='none';
+    $('promptOutput').value='';
+    $('status').textContent='Cleared';
+  });
+</script>
+</body>
+</html>
